@@ -22,11 +22,16 @@ metadata:
         - name: RPC_URL_OVERRIDE
           description: 'Custom RPC URL override for development/testing (overrides all other RPC settings)'
           required: false
+  hermes:
+    tags: [blockchain, crypto, defi, wallet, web3, ethereum, evm, onchain]
+    homepage: 'https://docs.coinfello.com/agent/hermes'
 ---
 
 # CoinFello CLI Skill
 
 Use the `npx @coinfello/agent-cli@latest` CLI to interact with CoinFello. The CLI handles smart account creation, SIWE authentication, delegation management, prompt-based transactions, and transaction status checks.
+
+> **Running in Hermes Agent?** Use the Hermes Wallet plugin instead of this CLI: `hermes plugins install hermes-wallet`, then sign in with `hermes auth add coinfello:coinfello`. It gives Hermes a CoinFello wallet, Fello's DeFi agent and a wallet pane, with Hermes approvals and a daily limit CoinFello enforces. See [docs.coinfello.com/agent/hermes](https://docs.coinfello.com/agent/hermes).
 
 ## Prerequisites
 
