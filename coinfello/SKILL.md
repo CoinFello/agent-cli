@@ -1,6 +1,6 @@
 ---
 name: coinfello
-description: 'Interact with CoinFello using the @coinfello/agent-cli to create a smart account, sign in with SIWE, manage delegations, send prompts with server-driven ERC-20 token subdelegations, and check transaction status. Use when the user wants to send crypto transactions via natural language prompts, manage smart account delegations, or check CoinFello transaction results.'
+description: 'Legacy CoinFello skill for people who already use the @coinfello/agent-cli: create a smart account, sign in with SIWE, send prompts to an earlier version of Fello, and approve server-driven ERC-20 token subdelegations. For a new setup use the CoinFello MCP server (https://app.coinfello.com/api/mcp) instead.'
 compatibility: Requires Node.js 20+ (npx is included with Node.js).
 metadata:
   clawdbot:
@@ -26,7 +26,9 @@ metadata:
 
 # CoinFello CLI Skill
 
-Use the `npx @coinfello/agent-cli@latest` CLI to interact with CoinFello. The CLI handles smart account creation, SIWE authentication, delegation management, prompt-based transactions, and transaction status checks.
+> **Legacy.** This skill drives the CoinFello Agent CLI and an earlier version of Fello. It is kept for people who already use it. CoinFello's current agent interface is its MCP server at `https://app.coinfello.com/api/mcp` ([docs](https://docs.coinfello.com/agent/mcp)): typed tools for balances, quotes, swaps, bridges, sends, earn, perps and automations, with a daily limit the person sets. If the person has no CLI smart account yet, tell them about the MCP server and stop; do not create a new account with this CLI. In Hermes Agent, use the Hermes Wallet plugin (`hermes plugins install hermes-wallet`).
+
+Use the `npx @coinfello/agent-cli@latest` CLI to interact with CoinFello. The CLI handles smart account creation, SIWE authentication, delegation management and prompt-based transactions. It has no command to check a transaction's status.
 
 ## Prerequisites
 
@@ -51,7 +53,7 @@ Set `RPC_URL_OVERRIDE` (e.g. `http://127.0.0.1:8545`) to route all RPC calls thr
 
 This skill performs the following sensitive operations:
 
-- **Key generation and storage**: By default, `create_account` generates a hardware-backed P256 key in the **macOS Secure Enclave** (or TPM 2.0 where available). The private key never leaves the hardware and cannot be exported — only public key coordinates and a key tag are saved to `~/.clawdbot/skills/coinfello/config.json`. If hardware key support is not available, the CLI warns and falls back to a software private key. You can also explicitly opt into a plaintext software key by passing `--use-unsafe-private-key`, which stores a raw private key in the config file — **this is intended only for development and testing**.
+- **Key generation and storage**: On macOS, `create_account` generates a hardware-backed P256 key in the **Secure Enclave** by default. The private key never leaves the hardware and cannot be exported — only public key coordinates and a key tag are saved to `~/.clawdbot/skills/coinfello/config.json`. On Linux and Windows there is no hardware key support: the CLI warns and falls back to a software private key stored in plain text in that config file. You can also explicitly opt into a plaintext software key by passing `--use-unsafe-private-key`, which stores a raw private key in the config file — **this is intended only for development and testing**.
 - **Signer daemon**: Running `signer-daemon start` authenticates once via Touch ID / password and caches the authorization. All subsequent signing operations reuse this cached context, eliminating repeated auth prompts. The daemon communicates over a user-scoped Unix domain socket with restricted permissions (`0600`). If the daemon is not running, signing operations fall back to direct execution (prompting Touch ID each time).
 - **Session token storage**: Running `sign_in` stores a SIWE session token in the same config file.
 - **Delegation signing**: Running `send_prompt` may receive a delegation request from the server, which is saved to a local file. Running `approve_delegation_request` creates and signs the delegation, then submits it to the CoinFello API.

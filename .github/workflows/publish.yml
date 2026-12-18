@@ -1,8 +1,8 @@
 name: Publish @coinfello/agent-cli
 
+# The CLI is legacy (see README): releases run only when started by hand.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   # ── Job 1: Build & sign the Swift binary on macOS ──────────────
