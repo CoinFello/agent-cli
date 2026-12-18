@@ -204,12 +204,13 @@ When `RPC_BASE_URL` and `RPC_API_KEY` are set, RPC requests for these chains are
 
 Base URL: Configured via the `COINFELLO_BASE_URL` environment variable (defaults to `https://app.coinfello.com/`).
 
-| Endpoint                                 | Method | Description                                          |
-| ---------------------------------------- | ------ | ---------------------------------------------------- |
-| `/api/v1/automation/coinfello-address`   | GET    | Returns CoinFello's delegate address                 |
-| `/api/v1/automation/coinfello-agents`    | GET    | Returns available CoinFello agents (id, name)        |
-| `/api/conversation`                      | POST   | Submits prompt (and optionally client tool response) |
-| `/api/v1/transaction_status?txn_id=<id>` | GET    | Returns transaction status                           |
+| Endpoint                               | Method | Description                                          |
+| -------------------------------------- | ------ | ---------------------------------------------------- |
+| `/api/v1/automation/coinfello-address` | GET    | Returns CoinFello's delegate address                 |
+| `/api/v1/automation/coinfello-agents`  | GET    | Returns available CoinFello agents (id, name)        |
+| `/api/conversation`                    | POST   | Submits prompt (and optionally client tool response) |
+
+There is no transaction status endpoint: `/api/v1/transaction_status` is not served.
 
 ### GET /api/v1/automation/coinfello-agents response
 

@@ -1,11 +1,7 @@
 name: Publish Coinfello Skill
 
+# The skill is legacy (see README): it is published only when started by hand.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'coinfello/**'
-      - 'package.json'
   workflow_dispatch:
 
 jobs:

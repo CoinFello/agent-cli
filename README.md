@@ -1,5 +1,11 @@
 # CoinFello Agent CLI
 
+> **Legacy.** This CLI and its skill are kept for people who already use them. They run an earlier version of Fello, and new features do not land here. For a new setup, connect your agent to the CoinFello MCP server at `https://app.coinfello.com/api/mcp` ([docs](https://docs.coinfello.com/agent/mcp)), or use the [Hermes Wallet plugin](https://docs.coinfello.com/agent/hermes) in Hermes.
+>
+> If you hold funds in a smart account this CLI created, keep the CLI and the machine it runs on until you have moved them out: the account's key lives on that machine.
+>
+> Releases are no longer published on every push. The publish workflows run only when started by hand.
+
 ## Setup
 
 ```bash
